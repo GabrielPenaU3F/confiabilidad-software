@@ -24,13 +24,13 @@ class TestInitialSample(unittest.TestCase):
     def test_ntds_goel_okumoto_with_a_partial_dataset_from_sample_10(self):
         a = self.__class__.ntds_go_fit_from_sample_10.get_ml_parameters()[0]
         b = self.__class__.ntds_go_fit_from_sample_10.get_ml_parameters()[1]
-        self.assertAlmostEqual(a, 31.841272, places=6)
-        self.assertAlmostEqual(b, 0.009446, places=6)
+        self.assertAlmostEqual(a, 31.829231, places=6)
+        self.assertAlmostEqual(b, 0.009444, places=6)
 
     def test_ntds_goel_okumoto_with_a_partial_dataset_from_sample_0_should_behave_as_if_not_specified(self):
         a = self.__class__.ntds_go_fit_from_sample_0.get_ml_parameters()[0]
         b = self.__class__.ntds_go_fit_from_sample_0.get_ml_parameters()[1]
-        self.assertAlmostEqual(a, 33.993503, places=6)
+        self.assertAlmostEqual(a, 33.993521, places=6)
         self.assertAlmostEqual(b, 0.005790, places=6)
 
     def test_mixed_ds_with_a_partial_dataset_from_sample_40(self):

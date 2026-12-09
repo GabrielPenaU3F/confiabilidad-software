@@ -30,7 +30,7 @@ class PureBirthSaddlepointCalculator:
         lambda_ = self.lambda_function(x, *self.model_parameters)
         mu = self.mu_function(x, *self.model_parameters)
         gammainc = lower_incomplete_gamma(upper_limit, k, min_decimals=12)
-        return np.log(x) + np.log(lambda_) + (k - 1) * np.log(mu) - mu - np.math.log(gammainc)
+        return np.log(x) + np.log(lambda_) + (k - 1) * np.log(mu) - mu - np.log(gammainc)
 
     # Second derivative of g(x)
     @abstractmethod

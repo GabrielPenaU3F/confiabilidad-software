@@ -40,7 +40,7 @@ class LargeKApproximationGammaStrategy(GammaStrategy):
     def __init__(self, k, min_decimals):
         super().__init__(k, min_decimals)
         # Factorial approximation for the gamma function
-        self.gamma = np.math.factorial(np.math.floor(k - 1))
+        self.gamma = sp.factorial(np.floor(k - 1))
 
     def denormalize_lower_incomplete_gamma(self, normalized_lower_incomplete_gamma):
         normalized_lower_incomplete_gamma_augmented = int(normalized_lower_incomplete_gamma * self.augmenting_factor)

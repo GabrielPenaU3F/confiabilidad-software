@@ -27,12 +27,12 @@ ds_mtbf = ds_fit.get_all_mtbf()
 log_mtbf = log_fit.get_all_mtbf()
 bc_mtbf = bc_fit.get_all_mtbf()
 
-fig, axes = plt.subplots(figsize=(6, 4))
-axes.set_xlabel('Failure number', fontsize=12)
-axes.xaxis.set_tick_params(labelsize=10)
+fig, axes = plt.subplots(figsize=(8, 5))
+axes.set_xlabel('Failure number', fontsize=20)
+axes.xaxis.set_tick_params(labelsize=16)
 axes.xaxis.labelpad = 4
-axes.set_ylabel('Mean time between failures', fontsize=12)
-axes.yaxis.set_tick_params(labelsize=10)
+axes.set_ylabel('Mean time between failures', fontsize=20)
+axes.yaxis.set_tick_params(labelsize=16)
 axes.yaxis.labelpad = 8
 axes.set_xlim(left=0, auto=True)
 axes.set_ylim(auto=True)
@@ -40,15 +40,16 @@ axes.patch.set_facecolor("#ffffff")
 axes.patch.set_edgecolor('black')
 axes.patch.set_linewidth('1')
 axes.set_facecolor("#ffffff")
-axes.grid(color='black', linestyle='--', linewidth=0.5)
+axes.grid(color='black', linestyle='--', linewidth=0.5, alpha=0.5)
 axes.scatter(x_axis_data, real_tbf, linewidth=1, color='#263859', s=4.0,
-          label='Real data (Project #2)')
+          label='Real data (Project 2)')
 axes.plot(x_axis_data, ds_mtbf,
-          linewidth=1, color='#ca3e47', linestyle='-', label='Delayed S-shaped')
+          linewidth=1.5, color='#ca3e47', linestyle='-', label='Delayed S-shaped')
 axes.plot(x_axis_data, log_mtbf,
-          linewidth=1, color='#58b368', linestyle='-', label='Logistic')
+          linewidth=1.5, color='#58b368', linestyle='--', label='Logistic')
 axes.plot(x_axis_data, bc_mtbf,
-          linewidth=1, color='#4a47a3', linestyle='-', label='Linear contagion')
-axes.legend(fontsize=12)
+          linewidth=1.5, color='#4a47a3', linestyle='-.', label='Linear contagion')
+axes.legend(fontsize=16)
+fig.tight_layout()
 
 plt.savefig('fig2.tiff', dpi=300)

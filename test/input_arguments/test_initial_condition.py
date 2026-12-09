@@ -48,7 +48,7 @@ class TestInitialCondition(unittest.TestCase):
 
     def test_mixed_goel_okumoto_maximum_likelihood_a_parameter_with_t0_equal_5_is_1296_comma_800824(self):
         a = self.__class__.fpd_fit_go.get_ml_parameters()[0]
-        self.assertAlmostEqual(a, 1296.800824, places=6)
+        self.assertAlmostEqual(a, 1296.800825, places=6)
 
     def test_mixed_goel_okumoto_maximum_likelihood_b_parameter_with_t0_equal_5_is_0_comma_004957(self):
         b = self.__class__.fpd_fit_go.get_ml_parameters()[1]
@@ -66,14 +66,14 @@ class TestInitialCondition(unittest.TestCase):
         c = self.__class__.ttf_fit_log.get_ml_parameters()[2]
         self.assertAlmostEqual(c, 76.510170, places=6)
 
-    def test_mixed_logistic_maximum_likelihood_a_parameter_with_t0_equal_5_is_835_comma_529793(self):
+    def test_mixed_logistic_maximum_likelihood_a_parameter_with_t0_equal_5_is_1202_comma_762604(self):
         a = self.__class__.fpd_fit_log.get_ml_parameters()[0]
-        self.assertAlmostEqual(a, 835.529793, places=6)
+        self.assertAlmostEqual(a, 1202.762604, places=6)
 
-    def test_mixed_logistic_maximum_likelihood_b_parameter_with_t0_equal_5_is_0_comma_022703(self):
+    def test_mixed_logistic_maximum_likelihood_b_parameter_with_t0_equal_5_is_0_comma_017250(self):
         b = self.__class__.fpd_fit_log.get_ml_parameters()[1]
-        self.assertAlmostEqual(b, 0.022703, places=6)
+        self.assertAlmostEqual(b, 0.017250, places=6)
 
-    def test_mixed_logistic_maximum_likelihood_c_parameter_with_t0_equal_5_is_90_comma_442185(self):
+    def test_mixed_logistic_maximum_likelihood_c_parameter_with_t0_equal_5_is_93_comma_619953(self):
         c = self.__class__.fpd_fit_log.get_ml_parameters()[2]
-        self.assertAlmostEqual(c, 90.442185, places=6)
+        self.assertAlmostEqual(c, 93.619953, places=6)

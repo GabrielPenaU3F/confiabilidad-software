@@ -1,10 +1,11 @@
+import math
 from abc import abstractmethod
 from functools import partial
 
 import numpy as np
 import scipy.optimize as opt
 from colorama import Fore, Back
-from scipy import integrate
+from scipy import integrate, special
 
 from src.auxiliar_math.gamma import gamma
 from src.domain.models.pure_births_estimator import PureBirthsEstimator
@@ -109,8 +110,8 @@ class NHPPEstimator(PureBirthsEstimator):
             else:
                 t_i_minus_1 = times[i - 1]
             mu_ti_minus_1 = self.calculate_mean(t_i_minus_1, *model_parameters)
-            delta_y_i_factorial = np.math.factorial(delta_y_i)
-            sum += (delta_y_i * np.log(mu_ti - mu_ti_minus_1)) - np.math.log(delta_y_i_factorial)
+            delta_y_i_factorial = special.factorial(delta_y_i)
+            sum += (delta_y_i * np.log(mu_ti - mu_ti_minus_1)) - np.log(delta_y_i_factorial)
         return sum - (mu_tn - mu_t0)
 
     def separate_time_data(self, times):
